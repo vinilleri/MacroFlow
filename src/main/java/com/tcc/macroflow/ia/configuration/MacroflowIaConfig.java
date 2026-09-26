@@ -42,7 +42,7 @@ public class MacroflowIaConfig {
     }
 
     @Bean
-    public ChatClient chatClient(ChatClient.Builder builder, ChatMemory chatMemory,  RetrievalAugmentationAdvisor retrievalAugmentationAdvisor) {
+    public ChatClient chatClient(ChatClient.Builder builder,  RetrievalAugmentationAdvisor retrievalAugmentationAdvisor) {
 
         return builder
                 .defaultOptions(
@@ -50,15 +50,8 @@ public class MacroflowIaConfig {
                                 .extraBody(Map.of("include_reasoning", false))
                 )
                 .defaultAdvisors(
-                        MessageChatMemoryAdvisor.builder(chatMemory).build(),
                         retrievalAugmentationAdvisor
                 )
-                .build();
-    }
-    @Bean
-    public ChatMemory chatMemory (){
-        return MessageWindowChatMemory.builder()
-                .maxMessages(20)
                 .build();
     }
 }

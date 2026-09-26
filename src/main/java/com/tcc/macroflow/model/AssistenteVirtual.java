@@ -20,8 +20,12 @@ public class AssistenteVirtual {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id", nullable = false)
-    private Usuario usuario;
+    @JoinColumn(name = "conversa_id", nullable = false)
+    private Conversa conversa;
+
+    @ManyToOne
+    @JoinColumn(name = "mensagem_pai_id")
+    private AssistenteVirtual mensagemPai;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String mensagemIa;

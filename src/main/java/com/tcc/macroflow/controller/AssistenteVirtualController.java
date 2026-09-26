@@ -2,6 +2,8 @@ package com.tcc.macroflow.controller;
 
 
 import com.tcc.macroflow.dto.AssistenteDTO;
+import com.tcc.macroflow.dto.AssistenteRequest;
+import com.tcc.macroflow.dto.MensagemRequest;
 import com.tcc.macroflow.dto.PerguntaDTO;
 import com.tcc.macroflow.service.AssistenteVirtualService;
 import org.springframework.http.HttpStatus;
@@ -20,24 +22,30 @@ public class AssistenteVirtualController {
     }
 
     @PostMapping
-    public ResponseEntity<?> enviarMensagem(@RequestBody PerguntaDTO perguntaDTO){
-        String response = assistenteVirtualService.enviarMensagem(perguntaDTO.getPergunta());
+    public ResponseEntity<?> enviarMensagem(@RequestBody MensagemRequest mensagemRequest){
+        String response = assistenteVirtualService.enviarMensagem(mensagemRequest);
         return ResponseEntity.ok(response);
     }
 
 
     @GetMapping
-    public  ResponseEntity<?> conversaAtual(){
+    public  ResponseEntity<?> conversaAtual(@RequestParam Long conversaId, @RequestParam Long mensagemId){
 
-        List<AssistenteDTO> response = assistenteVirtualService.listarMensagens();
+        List<AssistenteDTO> response = assistenteVirtualService.listarMensagens(conversaId,mensagemId);
 
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping
-    public ResponseEntity<?> deletarConversa(){
-        assistenteVirtualService.deletarConversa();
-
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    @PutMapping("/{id}")
+    public ResponseEntity<?> editarMensagem(@PathVariable Long id, @RequestBody MensagemRequest mensagemRequest){
+        try {
+            String resposta = assistenteVirtualService.editarMensagem(id, mensagemRequest);
+            return ResponseEntity.ok(resposta);
+        } catch (Exception e) {
+            return  ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
     }
+
+
+
 }
