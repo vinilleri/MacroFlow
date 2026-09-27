@@ -25,6 +25,9 @@ public class Conversa {
     private String titulo;
 
     @OneToMany(mappedBy = "conversa", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Ramo> ramo;
+
+    @OneToMany(mappedBy = "conversa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AssistenteVirtual> assistenteVirtual;
 
     @Column(nullable = false)

@@ -9,7 +9,8 @@ import java.util.Optional;
 
 public interface ConversaRepository extends JpaRepository<Conversa,Long> {
 
-    List<Conversa> findAllByUsuarioId(Long id);
 
     Optional<Conversa> findByIdAndUsuarioId(Long id, Long usuarioId);
+
+    List<Conversa> findAllByUsuarioIdOrderByDataAtualizacaoDesc(Long id);
 }

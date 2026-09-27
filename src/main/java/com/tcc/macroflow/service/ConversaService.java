@@ -2,9 +2,13 @@ package com.tcc.macroflow.service;
 
 
 import com.tcc.macroflow.dto.ConversaDTO;
+import com.tcc.macroflow.model.AssistenteVirtual;
 import com.tcc.macroflow.model.Conversa;
+import com.tcc.macroflow.model.Ramo;
 import com.tcc.macroflow.model.Usuario;
+import com.tcc.macroflow.repository.AssistenteVirtualRepository;
 import com.tcc.macroflow.repository.ConversaRepository;
+import com.tcc.macroflow.repository.RamoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,9 +20,13 @@ public class ConversaService {
 
     private final ConversaRepository conversaRepository;
     private final AuthService authService;
-    public ConversaService(ConversaRepository conversaRepository, AuthService authService) {
+    private final RamoRepository ramoRepository;
+    private final AssistenteVirtualRepository assistenteVirtualRepository;
+    public ConversaService(ConversaRepository conversaRepository, AuthService authService, RamoRepository ramoRepository, AssistenteVirtualRepository assistenteVirtualRepository) {
         this.conversaRepository = conversaRepository;
         this.authService = authService;
+        this.ramoRepository = ramoRepository;
+        this.assistenteVirtualRepository = assistenteVirtualRepository;
     }
     private ConversaDTO converterParaDTO(Conversa conversa){
 
@@ -38,13 +46,20 @@ public class ConversaService {
     }
     @Transactional
     public List<ConversaDTO> listarConversa(){
-      List<Conversa> conversaList = conversaRepository.findAllByUsuarioId(authService.getUsuario().getId());
+      List<Conversa> conversaList = conversaRepository.findAllByUsuarioIdOrderByDataAtualizacaoDesc(authService.getUsuario().getId());
       return conversaList.stream()
               .map(this::converterParaDTO).toList();
     }
     @Transactional
     public void deletarConversa(Long id){
        Conversa conversa = findConversa(id);
+        List<AssistenteVirtual> assistenteVirtual =
+                assistenteVirtualRepository.findAllByConversaIdOrderByDataHoraAsc(conversa.getId());
+        List<Ramo> ramos = ramoRepository.findAllByConversaId(conversa.getId());
+
+        ramoRepository.deleteAll(ramos);
+        assistenteVirtualRepository.deleteAll(assistenteVirtual);
+
        conversaRepository.delete(conversa);
 
     }
