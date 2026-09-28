@@ -8,7 +8,8 @@ import java.util.Optional;
 
 public interface RamoRepository extends JpaRepository<Ramo,Long> {
     Optional<Ramo> findByPrimeiraMensagemId(Long id);
-    Optional<Ramo> findByConversaIdAndRamoPaiIsNull(Long conversaId);
-
+    Optional<Ramo> findFirstByConversaIdOrderByPrimeiraMensagemDataHoraDesc(Long conversaId);
     List<Ramo> findAllByConversaId(Long id);
+
+    Optional<Ramo> findByRamoPaiIdAndPrimeiraMensagemId(Long idPai, Long primeiraMensagemId);
 }

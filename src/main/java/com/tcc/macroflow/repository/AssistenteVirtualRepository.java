@@ -16,7 +16,6 @@ public interface AssistenteVirtualRepository extends JpaRepository<AssistenteVir
 
     Optional<AssistenteVirtual> findByIdAndConversaId(Long id, Long conversaId);
 
-    Optional<AssistenteVirtual> findFirstByConversaIdOrderByIdDesc(Long conversaId);
     List<AssistenteVirtual> findAllByMensagemPaiIdOrderByDataHoraAsc(Long id);
 
     List<AssistenteVirtual> findAllByConversaIdAndMensagemPaiIsNullOrderByDataHoraAsc(Long conversaId);

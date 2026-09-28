@@ -8,9 +8,7 @@ import com.tcc.macroflow.repository.AssistenteVirtualRepository;
 import com.tcc.macroflow.repository.RamoRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+
 import java.util.Optional;
 
 @Service
@@ -75,11 +73,19 @@ public class RamoService {
     public Long voltarIdDaUltimaMensagem(Long conversaId, Long mensagemId) {
         AssistenteVirtual assistenteVirtual = buscarMensagem(mensagemId,conversaId);
     Ramo ramo =  buscarRamoMensagem(assistenteVirtual,conversaId);
+    Ramo atual;
+        while(true){
+        atual  = ramoRepository.findByRamoPaiIdAndPrimeiraMensagemId(ramo.getId(), ramo.getUltimaMensagem().getId()).orElse(null);
+        if(atual == null){
+            break;
+        }
+        ramo = atual;
+    }
 
-    return ramo.getUltimaMensagem().getId();
+        return ramo.getUltimaMensagem().getId();
     }
     public Long voltarIdMensagemInicial(Long conversaId) {
-        Ramo ramo =  ramoRepository.findByConversaIdAndRamoPaiIsNull(conversaId).orElseThrow(
+        Ramo ramo =  ramoRepository.findFirstByConversaIdOrderByPrimeiraMensagemDataHoraDesc(conversaId).orElseThrow(
                 () -> new RuntimeException("Erro ao achar ramo")
         );
 

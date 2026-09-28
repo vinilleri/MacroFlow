@@ -75,7 +75,7 @@ public class AssistenteVirtualService {
                             anterior.getUltimaMensagem().getId(),
                             conversa.getId()
                     );
-            String resposta = macroFlowIaService.responder(mensagemRequest.mensagem(),historico, conversa);
+            String resposta = macroFlowIaService.responder(mensagemRequest.mensagem(),historico);
             assistenteVirtual.setMensagemIa(resposta);
             assistenteVirtual.setDataHora(LocalDateTime.now());
             assistenteVirtual.setConversa(conversa);
@@ -132,7 +132,7 @@ public List<AssistenteDTO> listarMensagens(Long conversaId, Long mensagemId) {
                         id,
                         assistenteVirtual.getConversa().getId()
                 );
-        String resposta = macroFlowIaService.responder(mensagem, historico, assistenteVirtual.getConversa());
+        String resposta = macroFlowIaService.responder(mensagem, historico);
 
         AssistenteVirtual novaMensagem = new AssistenteVirtual();
         novaMensagem.setConversa(assistenteVirtual.getConversa());
