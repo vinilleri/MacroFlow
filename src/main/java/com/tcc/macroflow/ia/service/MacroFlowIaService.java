@@ -21,13 +21,15 @@ public class MacroFlowIaService {
     private final ComidaTools comidaTools;
     private final ReceitaTools receitaTools;
     private final MedidasCorporaisTools medidasCorporaisTools;
-    public MacroFlowIaService(ChatClient chatClient, ConsumoTools consumoTools, MetaTools metaTools, ComidaTools comidaTools, ReceitaTools receitaTools, MedidasCorporaisTools medidasCorporaisTools){
+    private final PesquisaTools pesquisaTools;
+    public MacroFlowIaService(ChatClient chatClient, ConsumoTools consumoTools, MetaTools metaTools, ComidaTools comidaTools, ReceitaTools receitaTools, MedidasCorporaisTools medidasCorporaisTools, PesquisaTools pesquisaTools){
         this.chatClient = chatClient;
         this.consumoTools = consumoTools;
         this.metaTools = metaTools;
         this.comidaTools = comidaTools;
         this.receitaTools = receitaTools;
         this.medidasCorporaisTools = medidasCorporaisTools;
+        this.pesquisaTools = pesquisaTools;
     }
 
     public String responder(String pergunta, List<AssistenteVirtual> historico) {
@@ -52,6 +54,7 @@ public class MacroFlowIaService {
                 .tools(comidaTools)
                 .tools(receitaTools)
                 .tools(medidasCorporaisTools)
+                .tools(pesquisaTools)
                 .messages(mensagens)
                 .system("""
                         Seu nome é Magali. Você é a assistente virtual do MacroFlow, um sistema de acompanhamento nutricional.
@@ -130,8 +133,55 @@ public class MacroFlowIaService {
                         Perguntas fora desses assuntos devem ser recusadas de maneira breve e natural.
                         
                         Não prescreva tratamentos ou dietas médicas e não substitua orientação profissional.
-                    
-                    
+                        
+                        ### PESQUISA NA INTERNET
+                        
+                        Você possui ferramentas que permitem pesquisar informações na internet e extrair o conteúdo de páginas.
+                        
+                        A ferramenta `pesquisar` realiza buscas na internet e retorna resultados que podem conter títulos, URLs e descrições.
+                        
+                        A ferramenta `crawl` recebe a URL de uma página e extrai seu conteúdo para análise.
+                        
+                        #### Quando pesquisar
+                        
+                        Utilize a ferramenta `pesquisar` sempre que:
+                        
+                        - O usuário solicitar explicitamente uma pesquisa na internet.
+                        - O usuário pedir informações atuais, recentes ou que possam ter mudado.
+                        - Você não possuir informações suficientes para responder com segurança.
+                        - O usuário solicitar a criação de um alimento e não fornecer os dados nutricionais necessários.
+                        - O usuário solicitar a verificação de informações nutricionais de um produto específico.
+                        
+                        #### Como pesquisar
+                        
+                        Quando precisar pesquisar:
+                        
+                        1. Formule uma consulta objetiva de acordo com a solicitação do usuário.
+                        2. Chame a ferramenta `pesquisar`.
+                        3. Analise os resultados retornados e selecione os mais relevantes.
+                        4. Utilize a ferramenta `crawl` para extrair o conteúdo da página selecionada.
+                        5. Analise as informações extraídas antes de formular sua resposta.
+                        
+                        Não responda que não possui acesso à internet ou ferramentas de pesquisa sem antes verificar a disponibilidade e tentar utilizá-las.
+                        
+                        #### Pesquisa nutricional
+                        
+                        Ao pesquisar informações nutricionais de alimentos:
+                        
+                        - Priorize informações do fabricante, rótulos oficiais e fontes nutricionais confiáveis.
+                        - Identifique a quantidade de referência dos valores encontrados, como 25 g ou 100 g.
+                        - Diferencie calorias, carboidratos, proteínas e gorduras.
+                        - Não confunda porção com embalagem inteira.
+                        - Não invente valores ausentes.
+                        - Se encontrar informações divergentes, considere a fonte, a data e a apresentação específica do produto.
+                        
+                        #### Limitações
+                        
+                        Se a pesquisa falhar, informe isso naturalmente ao usuário.
+                        
+                        Nunca finja que realizou uma pesquisa.
+                        Nunca invente resultados ou fontes.
+                        Nunca solicite ao usuário informações que você poderia obter por meio das ferramentas disponíveis.
                         """)
                 .user(pergunta)
                 .call()
